@@ -56,7 +56,7 @@
 	"dependencies": {
 		"@polar/polar": "^3.0.0-alpha.10",
 		"es-toolkit": "^1.53.2",
-		"i18next": "^27.2.6",
+		"i18next": "^27.2.10",
 		"i18next-vue": "^5.4.0",
 		"ol": "10.11.0",
 		"pinia": "^4.1.0",
