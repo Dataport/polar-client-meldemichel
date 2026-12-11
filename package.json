@@ -60,7 +60,7 @@
 		"i18next-vue": "^5.4.0",
 		"ol": "10.11.0",
 		"pinia": "^4.1.0",
-		"vue": "^3.5.46"
+		"vue": "^3.5.47"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "^21.2.4",
@@ -96,6 +96,6 @@
 		"vite-plugin-checker": "^1.1.0",
 		"vite-plugin-kern-extra-icons": "^1.0.1",
 		"vitest": "^5.1.1",
-		"vue-tsc": "^3.3.14"
+		"vue-tsc": "^3.4.1"
 	}
 }
