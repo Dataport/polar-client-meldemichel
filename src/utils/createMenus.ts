@@ -34,7 +34,6 @@ export default function (mode: keyof typeof MODE, hideZoom: boolean) {
 						text: {
 							title: (feature) =>
 								`${feature.get('str')} ${feature.get('hsnr')}`,
-							// TODO: Document that this can be localised by directly calling "i18next.t" in the return of the function
 							subtitle: (feature) =>
 								skat[feature.get('skat') as keyof typeof skat],
 							subSubtitle: (feature) => feature.get('beschr'),
