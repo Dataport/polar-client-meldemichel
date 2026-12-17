@@ -48076,7 +48076,7 @@ mX.forEach((e) => {
 // src/utils/showTooltip.ts
 function hX(e, t) {
 	let n = (e.get("features") || []).filter(dA);
-	if (n.length > 1) return [["h2", "meldemichel:gfi.tooltip.multiHeader"], ["span", `meldemichel:gfi.tooltip.multiBody${t.getView().getZoom() === t.getView().getMaxZoom() ? "Unresolvable" : ""}`]];
+	if (n.length > 1) return [["h2", "gfi:tooltip.multiHeader"], ["span", `gfi:tooltip.multiBody${t.getView().getZoom() === t.getView().getMaxZoom() ? "Unresolvable" : ""}`]];
 	let r = n[0];
 	return [["h2", `${r.get("str")} ${r.get("hsnr")}`], ["span", `external-meldemichel:skat.${r.get("skat")}`]];
 }
