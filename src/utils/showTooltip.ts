@@ -7,10 +7,10 @@ export function showTooltip(feature: Feature, map: Map): [string, string][] {
 	const isCluster = visibleFeatures.length > 1
 	if (isCluster) {
 		return [
-			['h2', 'meldemichel:gfi.tooltip.multiHeader'],
+			['h2', 'gfi:tooltip.multiHeader'],
 			[
 				'span',
-				`meldemichel:gfi.tooltip.multiBody${
+				`gfi:tooltip.multiBody${
 					map.getView().getZoom() === map.getView().getMaxZoom()
 						? 'Unresolvable'
 						: ''
