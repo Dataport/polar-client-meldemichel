@@ -723,7 +723,7 @@ function Tt(e, t, n) {
 }
 function Et(e, t) {
 	let n;
-	return n = t(Ot(e)), n || (n = t(kt(e)), n) || (n = t(Rt(e)), n) || (n = t(Lt(e)), n) ? n : !1;
+	return (n = t(Ot(e))) || (n = t(kt(e))) || (n = t(Rt(e))) || (n = t(Lt(e))) ? n : !1;
 }
 function Dt(e) {
 	let t = 0;
@@ -1913,7 +1913,7 @@ function Xi(e, t, n, r, i, a) {
 // node_modules/ol/geom/flat/segments.js
 function Zi(e, t, n, r, i) {
 	let a;
-	for (t += r; t < n; t += r) if (a = i(e.slice(t - r, t), e.slice(t, t + r)), a) return a;
+	for (t += r; t < n; t += r) if (a = i(e.slice(t - r, t), e.slice(t, t + r))) return a;
 	return !1;
 }
 // node_modules/ol/geom/flat/intersectsextent.js
@@ -2530,7 +2530,7 @@ function qa(e, t, n, r) {
 }
 var Ja;
 function Ya() {
-	return Ja ||= qa(1, 1), Ja;
+	return Ja ||= qa(1, 1);
 }
 function Xa(e) {
 	let t = e.canvas;
@@ -2538,11 +2538,11 @@ function Xa(e) {
 }
 function Za(e) {
 	let t = e.offsetWidth, n = getComputedStyle(e);
-	return t += parseInt(n.marginLeft, 10) + parseInt(n.marginRight, 10), t;
+	return t += parseInt(n.marginLeft, 10) + parseInt(n.marginRight, 10);
 }
 function Qa(e) {
 	let t = e.offsetHeight, n = getComputedStyle(e);
-	return t += parseInt(n.marginTop, 10) + parseInt(n.marginBottom, 10), t;
+	return t += parseInt(n.marginTop, 10) + parseInt(n.marginBottom, 10);
 }
 function $a(e, t) {
 	let n = t.parentNode;
@@ -2775,7 +2775,7 @@ function ho() {
 	return mo ||= qa(1, 1, void 0, {
 		willReadFrequently: !0,
 		desynchronized: !0
-	}), mo;
+	});
 }
 var go = /^rgba?\(\s*(\d+%?)\s+(\d+%?)\s+(\d+%?)(?:\s*\/\s*(\d+%|\d*\.\d+|[01]))?\s*\)$/i, _o = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d+%|\d*\.\d+|[01]))?\s*\)$/i, vo = /^rgba?\(\s*(\d+%)\s*,\s*(\d+%)\s*,\s*(\d+%)(?:\s*,\s*(\d+%|\d*\.\d+|[01]))?\s*\)$/i, yo = /^#([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i;
 function bo(e, t) {
@@ -4347,7 +4347,7 @@ var xc = class {
 	}
 	forEach_(e, t) {
 		let n;
-		for (let r = 0, i = e.length; r < i; r++) if (n = t(e[r]), n) return n;
+		for (let r = 0, i = e.length; r < i; r++) if (n = t(e[r])) return n;
 		return n;
 	}
 	isEmpty() {
@@ -6256,7 +6256,7 @@ var al = {
 	}
 }, cl, ll = /* @__PURE__ */ RegExp("[֑-ࣿיִ-﷿ﹰ-ﻼࠀ-࿿-]");
 function ul() {
-	return cl ||= new Intl.Segmenter(void 0, { granularity: "grapheme" }), cl;
+	return cl ||= new Intl.Segmenter(void 0, { granularity: "grapheme" });
 }
 function dl(e, t, n, r, i, a, o, s, c, l, u, d, f = !0) {
 	let p = e[t], m = e[t + 1], h = 0, g = 0, _ = 0, v = 0;
@@ -6712,7 +6712,7 @@ var kl = class {
 		let g, _, v, y, b;
 		for (g = h.length - 1; g >= 0; --g) {
 			let e = h[g].toString();
-			for (v = this.executorsByZIndex_[e], _ = Cl.length - 1; _ >= 0; --_) if (f = Cl[_], y = v[f], y !== void 0 && (b = y.executeHitDetection(l, s, n, m, u), b)) return b;
+			for (v = this.executorsByZIndex_[e], _ = Cl.length - 1; _ >= 0; --_) if (f = Cl[_], y = v[f], y !== void 0 && (b = y.executeHitDetection(l, s, n, m, u))) return b;
 		}
 	}
 	getClipCoords(e) {
@@ -8544,7 +8544,7 @@ function Hd(e) {
 	let t = 2 * Math.PI / e;
 	return (function(e, n) {
 		if (n) return e;
-		if (e !== void 0) return e = Math.floor(e / t + .5) * t, e;
+		if (e !== void 0) return e = Math.floor(e / t + .5) * t;
 	});
 }
 function Ud(e) {
@@ -12005,7 +12005,7 @@ function ym(e) {
 		for (a = r; a <= i; ++a) t.push(e.replace(n[0], String.fromCharCode(a)));
 		return t;
 	}
-	if (n = /\{(\d+)-(\d+)\}/.exec(e), n) {
+	if (n = /\{(\d+)-(\d+)\}/.exec(e)) {
 		let r = parseInt(n[2], 10);
 		for (let i = parseInt(n[1], 10); i <= r; i++) t.push(e.replace(n[0], i.toString()));
 		return t;
@@ -12186,7 +12186,7 @@ function wm(e, t, n) {
 		let p;
 		if (p = n.length > 0 ? n.find(function(n) {
 			return t[u] == n[l] || !t[u].includes(":") && e[u] + ":" + t[u] === n[l];
-		}) : !0, p) {
+		}) : !0) {
 			i.push(t[u]);
 			let e = t[d] * 28e-5 / h, l = t.TileWidth, m = t.TileHeight;
 			if (g ? a.push([t[f][1], t[f][0]]) : a.push(t[f]), r.push(e), o.push(l == m ? l : [l, m]), s.push([t.MatrixWidth, t.MatrixHeight]), n.length > 0 && p !== !0) {
@@ -12938,7 +12938,7 @@ var nh = class extends zm {
 			let c = e;
 			return c = t == "KVP" ? fm(c, s) : c.replace(/\{(\w+?)\}/g, function(e, t) {
 				return encodeURIComponent(String(s[t]));
-			}), c;
+			});
 		});
 	}
 };
@@ -15201,7 +15201,7 @@ var $_ = {
 		let r = [n], i;
 		i = this.version_ === "2.0.0" ? Z_ : this.gmlFormat_.FEATURE_COLLECTION_PARSERS;
 		let a = R([], i, e, r, this.gmlFormat_);
-		return a ||= [], a;
+		return a ||= [];
 	}
 	readTransactionResponse(e) {
 		if (e) {
@@ -15532,8 +15532,7 @@ function W1(e, t, n) {
 	i.node = e, Sh(i, E1, _h("Query"), t, n);
 }
 function G1(e) {
-	let t;
-	return t = e === "2.0.0" ? s1[e] : a1[e], t;
+	return e === "2.0.0" ? s1[e] : a1[e];
 }
 // node_modules/ol/format/WMSCapabilities.js
 var K1 = [
@@ -16519,7 +16518,7 @@ function Nv(e, t) {
 }
 function Pv(e) {
 	let t = 0;
-	return t += Math.round(e[0] * 256 * 256 * 256 * 255), t += Math.round(e[1] * 256 * 256 * 255), t += Math.round(e[2] * 256 * 255), t += Math.round(e[3] * 255), t;
+	return t += Math.round(e[0] * 256 * 256 * 256 * 255), t += Math.round(e[1] * 256 * 256 * 255), t += Math.round(e[2] * 256 * 255), t += Math.round(e[3] * 255);
 }
 // node_modules/ol/webgl/BaseTileRepresentation.js
 var Fv = class extends Ye {
@@ -18159,7 +18158,7 @@ new nc("Point", [0, 0], [], 2, {}, "dummy"), new TextDecoder();
 // node_modules/ol/render/webgl/VectorStyleRenderer.js
 var Qy = [], $y;
 function e2() {
-	return $y ||= Av(), $y;
+	return $y ||= Av();
 }
 var t2 = 0;
 function n2(e, t, n) {
@@ -18910,7 +18909,7 @@ var g2 = {
 			let r = m[t];
 			if (!Bt(l.getTileCoordExtent(r.wrappedTileCoord), d)) continue;
 			let i = r.executorGroups[h];
-			for (let t = 0, r = i.length; t < r; ++t) if (v = i[t].forEachFeatureAtCoordinate(e, a, o, n, p, _), v) break e;
+			for (let t = 0, r = i.length; t < r; ++t) if (v = i[t].forEachFeatureAtCoordinate(e, a, o, n, p, _)) break e;
 		}
 		return v;
 	}
@@ -20235,7 +20234,7 @@ var s4 = class extends Ae {
 		let t = super.getResolutions();
 		if (!t) for (let n = 0, r = this.layers_.length; n < r; ++n) {
 			let r = this.layers_[n].getSource();
-			if (r && (t = r.getResolutions(e), t)) break;
+			if (r && (t = r.getResolutions(e))) break;
 		}
 		return t;
 	}
@@ -38897,7 +38896,7 @@ var Jz = (e) => e === 0 || typeof e == "bigint" && !e, Yz = (e) => !cz(e) && typ
 			let r = this.getLanguagePartFromCode(e);
 			if (this.isSupportedCode(r)) return t = r;
 			t = this.options.supportedLngs.map((e) => this.formatLanguageCode(e)).find((e) => e === r ? !0 : !e.includes("-") && !r.includes("-") ? !1 : !(!e.includes("-") || r.includes("-") || e.slice(0, e.indexOf("-")) !== r));
-		}), t ||= this.getFallbackCodes(this.options.fallbackLng)[0], t;
+		}), t ||= this.getFallbackCodes(this.options.fallbackLng)[0];
 	}
 	getFallbackCodes(e, t) {
 		if (!e) return [];
@@ -39827,8 +39826,8 @@ function eV(e) {
 	return !!(/* @__PURE__ */ eN(e) && e.effect);
 }
 function tV(e, t, n, r) {
-	let { state: i, actions: a, getters: o } = t, s = n.state.value[e], c;
-	function l() {
+	let { state: i, actions: a, getters: o } = t, s = n.state.value[e];
+	function c() {
 		return s || 
 		/* istanbul ignore if */
 		(n.state.value[e] = i ? i() : {}), $B(/* @__PURE__ */ lN(n.state.value[e]), a, Object.keys(o || {}).reduce((t, r) => (t[r] = ZM($(() => {
@@ -39837,7 +39836,7 @@ function tV(e, t, n, r) {
 			return o[r].call(t, t);
 		})), t), {}));
 	}
-	return c = nV(e, l, t, n, r, !0), c;
+	return nV(e, c, t, n, r, !0);
 }
 function nV(e, t, n = {}, r, i, a) {
 	let o, s = $B({ actions: {} }, n), c = { deep: !0 }, l, u, d = /* @__PURE__ */ new Set(), f = /* @__PURE__ */ new Set(), p, m = r.state.value[e];
@@ -40992,7 +40991,7 @@ var nH = {
 				let t = this.getMap();
 				if (t) for (let r = 0, i = o.length; r < i; r++) {
 					let i = o[r], a = t.getPixelFromCoordinate(i), s = e[0] - a[0], c = e[1] - a[1], l = this.freehand_ ? 1 : this.snapTolerance_;
-					if (n = Math.sqrt(s * s + c * c) <= l, n) {
+					if (n = Math.sqrt(s * s + c * c) <= l) {
 						this.finishCoordinate_ = i;
 						break;
 					}
@@ -45832,7 +45831,7 @@ function MK(e, t) {
 }
 // \0virtual:kern-extra-icons
 var NK = new CSSStyleSheet();
-NK.replaceSync("@layer kern-ux-icons {\n	\n		.kern-icon--add-location-alt {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTEwMyA1Mi0xODV0MTQ3LTEyMHEzNy0xNSA3Ni41LTIwdDc4LjUtMXExNCAyIDIyLjUgMTEuNVQ1NDQtODQzcS0xIDEyLTEwLjUgMTkuNVQ1MTEtODE4cS0zNS01LTY4LS41VDM3OC04MDBxLTc2IDMyLTExNyA5OXQtNDEgMTQ5cTAgNzUgNjUgMTczLjVUNDgwLTE1OXE2Ni02MCAxMTUtMTE0LjVUNjc2LTM3OHEyOC00MyA0NS04NXQxOC05MHEwLTE2IDEwLTIzLjV0MjEtNy41cTExIDAgMjAuNSA4dDkuNSAyM3EtMSA3MS0zMi41IDEzNlQ2OTQtMjk2cS00NSA1OC05MiAxMDV0LTgyIDc2cS04IDgtMTguNSAxMS41VDQ4MC0xMDBxLTExIDAtMjEuNS0zLjVabTcxLTQwN1E1NTAtNTMxIDU1MC01NjB0LTIwLjUtNDkuNVE1MDktNjMwIDQ4MC02MzB0LTQ5LjUgMjAuNVE0MTAtNTg5IDQxMC01NjB0MjAuNSA0OS41UTQ1MS00OTAgNDgwLTQ5MHQ0OS41LTIwLjVaTTQ4MC01NjBabTI1Mi0yMTJ2OThxMCAxMyA4LjUgMjEuNVQ3NjItNjQ0cTEzIDAgMjEuNS04LjVUNzkyLTY3NHYtOThoOThxMTMgMCAyMS41LTguNVQ5MjAtODAycTAtMTMtOC41LTIxLjVUODkwLTgzMmgtOTh2LTk4cTAtMTMtOC41LTIxLjVUNzYyLTk2MHEtMTMgMC0yMS41IDguNVQ3MzItOTMwdjk4aC05OHEtMTMgMC0yMS41IDguNVQ2MDQtODAycTAgMTMgOC41IDIxLjVUNjM0LTc3Mmg5OFoiLz48L3N2Zz4=\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon--checklist {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0ibTIyMi0yOTkgMTU4LTE1OHE5LTkgMjEtOC41dDIxLjM5IDkuNXE4LjYxIDkgOC42MSAyMXQtOSAyMUwyNDMtMjM1cS05IDktMjEgOXQtMjEtOUwxMDEtMzM1cS05LTktOS0yMXQ5LTIxcTktOSAyMS04LjV0MjEgOC41bDc5IDc4Wm0wLTMyMCAxNTgtMTU4cTktOSAyMS04LjV0MjEuMzkgOS41cTguNjEgOSA4LjYxIDIxdC05IDIxTDI0My01NTVxLTkgOS0yMSA5dC0yMS05TDEwMS02NTVxLTktOS05LTIxdDktMjFxOS05IDIxLTguNXQyMSA4LjVsNzkgNzhabTMyOCAzMjlxLTEyLjc1IDAtMjEuMzctOC42OC04LjYzLTguNjctOC42My0yMS41IDAtMTIuODIgOC42My0yMS4zMiA4LjYyLTguNSAyMS4zNy04LjVoMzAwcTEyLjc1IDAgMjEuMzggOC42OCA4LjYyIDguNjcgOC42MiAyMS41IDAgMTIuODItOC42MiAyMS4zMi04LjYzIDguNS0yMS4zOCA4LjVINTUwWm0wLTMyMHEtMTIuNzUgMC0yMS4zNy04LjY4LTguNjMtOC42Ny04LjYzLTIxLjUgMC0xMi44MiA4LjYzLTIxLjMyIDguNjItOC41IDIxLjM3LTguNWgzMDBxMTIuNzUgMCAyMS4zOCA4LjY4IDguNjIgOC42NyA4LjYyIDIxLjUgMCAxMi44Mi04LjYyIDIxLjMyLTguNjMgOC41LTIxLjM4IDguNUg1NTBaIi8+PC9zdmc+\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon-fill--location-on {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTE1MCA5Ni41LTIzOVQ0ODAtODgwcTEyNyAwIDIyMy41IDg5VDgwMC01NTJxMCA2Mi0yOCAxMjR0LTcwIDExOXEtNDIgNTctOTEgMTA2LjVUNTIwLTExNXEtOCA4LTE4LjUgMTEuNVQ0ODAtMTAwcS0xMSAwLTIxLjUtMy41Wm03MS00MDdRNTUwLTUzMSA1NTAtNTYwdC0yMC41LTQ5LjVRNTA5LTYzMCA0ODAtNjMwdC00OS41IDIwLjVRNDEwLTU4OSA0MTAtNTYwdDIwLjUgNDkuNVE0NTEtNDkwIDQ4MC00OTB0NDkuNS0yMC41WiIvPjwvc3ZnPg==\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n}");
+NK.replaceSync("@layer kern-ux-icons {\n	\n		.kern-icon--checklist {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0ibTIyMi0yOTkgMTU4LTE1OHE5LTkgMjEtOC41dDIxLjM5IDkuNXE4LjYxIDkgOC42MSAyMXQtOSAyMUwyNDMtMjM1cS05IDktMjEgOXQtMjEtOUwxMDEtMzM1cS05LTktOS0yMXQ5LTIxcTktOSAyMS04LjV0MjEgOC41bDc5IDc4Wm0wLTMyMCAxNTgtMTU4cTktOSAyMS04LjV0MjEuMzkgOS41cTguNjEgOSA4LjYxIDIxdC05IDIxTDI0My01NTVxLTkgOS0yMSA5dC0yMS05TDEwMS02NTVxLTktOS05LTIxdDktMjFxOS05IDIxLTguNXQyMSA4LjVsNzkgNzhabTMyOCAzMjlxLTEyLjc1IDAtMjEuMzctOC42OC04LjYzLTguNjctOC42My0yMS41IDAtMTIuODIgOC42My0yMS4zMiA4LjYyLTguNSAyMS4zNy04LjVoMzAwcTEyLjc1IDAgMjEuMzggOC42OCA4LjYyIDguNjcgOC42MiAyMS41IDAgMTIuODItOC42MiAyMS4zMi04LjYzIDguNS0yMS4zOCA4LjVINTUwWm0wLTMyMHEtMTIuNzUgMC0yMS4zNy04LjY4LTguNjMtOC42Ny04LjYzLTIxLjUgMC0xMi44MiA4LjYzLTIxLjMyIDguNjItOC41IDIxLjM3LTguNWgzMDBxMTIuNzUgMCAyMS4zOCA4LjY4IDguNjIgOC42NyA4LjYyIDIxLjUgMCAxMi44Mi04LjYyIDIxLjMyLTguNjMgOC41LTIxLjM4IDguNUg1NTBaIi8+PC9zdmc+\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon--add-location-alt {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTEwMyA1Mi0xODV0MTQ3LTEyMHEzNy0xNSA3Ni41LTIwdDc4LjUtMXExNCAyIDIyLjUgMTEuNVQ1NDQtODQzcS0xIDEyLTEwLjUgMTkuNVQ1MTEtODE4cS0zNS01LTY4LS41VDM3OC04MDBxLTc2IDMyLTExNyA5OXQtNDEgMTQ5cTAgNzUgNjUgMTczLjVUNDgwLTE1OXE2Ni02MCAxMTUtMTE0LjVUNjc2LTM3OHEyOC00MyA0NS04NXQxOC05MHEwLTE2IDEwLTIzLjV0MjEtNy41cTExIDAgMjAuNSA4dDkuNSAyM3EtMSA3MS0zMi41IDEzNlQ2OTQtMjk2cS00NSA1OC05MiAxMDV0LTgyIDc2cS04IDgtMTguNSAxMS41VDQ4MC0xMDBxLTExIDAtMjEuNS0zLjVabTcxLTQwN1E1NTAtNTMxIDU1MC01NjB0LTIwLjUtNDkuNVE1MDktNjMwIDQ4MC02MzB0LTQ5LjUgMjAuNVE0MTAtNTg5IDQxMC01NjB0MjAuNSA0OS41UTQ1MS00OTAgNDgwLTQ5MHQ0OS41LTIwLjVaTTQ4MC01NjBabTI1Mi0yMTJ2OThxMCAxMyA4LjUgMjEuNVQ3NjItNjQ0cTEzIDAgMjEuNS04LjVUNzkyLTY3NHYtOThoOThxMTMgMCAyMS41LTguNVQ5MjAtODAycTAtMTMtOC41LTIxLjVUODkwLTgzMmgtOTh2LTk4cTAtMTMtOC41LTIxLjVUNzYyLTk2MHEtMTMgMC0yMS41IDguNVQ3MzItOTMwdjk4aC05OHEtMTMgMC0yMS41IDguNVQ2MDQtODAycTAgMTMgOC41IDIxLjVUNjM0LTc3Mmg5OFoiLz48L3N2Zz4=\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon-fill--location-on {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTE1MCA5Ni41LTIzOVQ0ODAtODgwcTEyNyAwIDIyMy41IDg5VDgwMC01NTJxMCA2Mi0yOCAxMjR0LTcwIDExOXEtNDIgNTctOTEgMTA2LjVUNTIwLTExNXEtOCA4LTE4LjUgMTEuNVQ0ODAtMTAwcS0xMSAwLTIxLjUtMy41Wm03MS00MDdRNTUwLTUzMSA1NTAtNTYwdC0yMC41LTQ5LjVRNTA5LTYzMCA0ODAtNjMwdC00OS41IDIwLjVRNDEwLTU4OSA0MTAtNTYwdDIwLjUgNDkuNVE0NTEtNDkwIDQ4MC00OTB0NDkuNS0yMC41WiIvPjwvc3ZnPg==\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n}");
 var PK = {
 	name: "@polar/client-meldemichel",
 	version: "2.0.0-alpha.0",
@@ -45900,7 +45899,7 @@ var PK = {
 		"@commitlint/config-conventional": "^21.3.0",
 		"@dataport/eslint-config-geodev": "^2.0.0",
 		"@kern-ux/native": "^2.10.1",
-		"@microsoft/api-extractor": "^7.60.2",
+		"@microsoft/api-extractor": "^7.61.0",
 		"@pinia/testing": "^2.0.2",
 		"@types/geojson": "7946.0.16",
 		"@types/node": "^24.19.4",
@@ -45925,7 +45924,7 @@ var PK = {
 		"stylelint-config-recommended-vue": "^2.0.0",
 		typescript: "~6.0.3",
 		"unplugin-dts": "^1.1.1",
-		vite: "^8.4.1",
+		vite: "^8.4.3",
 		"vite-plugin-checker": "^1.1.0",
 		"vite-plugin-kern-extra-icons": "^1.0.1",
 		vitest: "^5.1.2",
