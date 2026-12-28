@@ -56,7 +56,7 @@
 	"dependencies": {
 		"@polar/polar": "^3.0.0-alpha.10",
 		"es-toolkit": "^1.54.0",
-		"i18next": "^27.2.13",
+		"i18next": "^27.2.17",
 		"i18next-vue": "^5.4.0",
 		"ol": "10.11.0",
 		"pinia": "^4.1.0",
@@ -86,7 +86,7 @@
 		"husky": "^9.1.7",
 		"jsdom": "^31.3.0",
 		"prettier": "^3.10.3",
-		"stylelint": "^18.2.0",
+		"stylelint": "^18.3.0",
 		"stylelint-config-html": "^2.0.0",
 		"stylelint-config-recommended": "^19.1.0",
 		"stylelint-config-recommended-vue": "^2.0.0",
