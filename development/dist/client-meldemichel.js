@@ -39219,7 +39219,7 @@ function Q6(e, t, n = {}, r, i, a) {
 	let b = (r._a && r._a.runWithContext || U6)(() => r._e.run(() => (o = Ws()).run(() => t({ action: v }))));
 	for (let t in b) {
 		let n = b[t];
-		/* @__PURE__ */ Uu(n) && !X6(n) || /* @__PURE__ */ Fu(n) ? a || (m && J6(n) && (/* @__PURE__ */ Uu(n) ? n.value = m[t] : ((n instanceof Set || n instanceof Map) && n.clear(), K6(n, m[t]))), r.state.value[e][t] = n) : typeof n == "function" && (b[t] = v(n, t), s.actions[t] = n);
+		/* @__PURE__ */ Uu(n) && !X6(n) || /* @__PURE__ */ Fu(n) ? a || (m && J6(n) && (/* @__PURE__ */ Uu(n) ? n.value = m[t] : (n instanceof Set || n instanceof Map ? n.clear() : Array.isArray(n) && (n.length = 0), K6(n, m[t]))), r.state.value[e][t] = n) : typeof n == "function" && (b[t] = v(n, t), s.actions[t] = n);
 	}
 	return Y6(y, b), Y6(/* @__PURE__ */ zu(y), b), Object.defineProperty(y, "$state", {
 		get: () => r.state.value[e],
@@ -45145,7 +45145,7 @@ var NE = {
 		"@dataport/eslint-config-geodev": "^2.0.0",
 		"@kern-ux/native": "^2.10.1",
 		"@microsoft/api-extractor": "^7.61.2",
-		"@pinia/testing": "^2.0.2",
+		"@pinia/testing": "^2.0.3",
 		"@types/geojson": "7946.0.16",
 		"@types/node": "^24.19.5",
 		"@vitejs/plugin-vue": "^6.1.2",
@@ -45157,7 +45157,7 @@ var NE = {
 		eslint: "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-html": "^8.2.1",
-		"eslint-plugin-import-x": "^4.20.2",
+		"eslint-plugin-import-x": "^4.20.4",
 		"eslint-plugin-prettier": "^5.5.7",
 		"http-server": "^14.1.1",
 		husky: "^9.1.7",
