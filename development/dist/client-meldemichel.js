@@ -35003,17 +35003,17 @@ function If(e, t) {
 	if (Mf === null) return e;
 	let n = H1(Mf), r = e.dirs ||= [];
 	for (let e = 0; e < t.length; e++) {
-		let [i, a, o, s = Fa] = t[e];
-		i && (Ja(i) && (i = {
-			mounted: i,
-			updated: i
-		}), i.deep && Id(a), r.push({
-			dir: i,
+		let i = t[e], a = i[0], o = i[1], s = i[2], c = i[3] === void 0 ? Fa : i[3];
+		a && (Ja(a) && (a = {
+			mounted: a,
+			updated: a
+		}), a.deep && Id(o), r.push({
+			dir: a,
 			instance: n,
-			value: a,
+			value: o,
 			oldValue: void 0,
-			arg: o,
-			modifiers: s
+			arg: s,
+			modifiers: c
 		}));
 	}
 	return e;
@@ -36430,7 +36430,7 @@ function Jg(e, t, n = !1) {
 	let r = e.children, i = t.children;
 	if (K(r) && K(i)) for (let e = 0; e < r.length; e++) {
 		let t = r[e], a = i[e];
-		a.shapeFlag & 1 && !a.dynamicChildren && ((a.patchFlag <= 0 || a.patchFlag === 32) && (a = i[e] = J_(i[e]), a.el = t.el), !n && a.patchFlag !== -2 && Jg(t, a)), a.type === k_ && (a.patchFlag === -1 && (a = i[e] = J_(a)), a.el = t.el), a.type === A_ && !a.el && (a.el = t.el);
+		a.shapeFlag & 1 && !a.dynamicChildren && ((a.patchFlag <= 0 || a.patchFlag === 32) && (a = i[e] = J_(i[e]), a.el = t.el), !n && a.patchFlag !== -2 && Jg(t, a)), a.type === k_ && (a.patchFlag === -1 && (a = i[e] = J_(a)), a.el = t.el), a.type === j_ && (a = i[e] = J_(a), a.el = t.el, a.anchor = t.anchor), a.type === A_ && !a.el && (a.el = t.el);
 	}
 }
 function Yg(e) {
@@ -36531,7 +36531,11 @@ var H_ = function(e, t = null, n = null, r = 0, i = null, a = !1) {
 	var o;
 	if (e && e !== Im || (e = A_), R_(e)) {
 		let r = W_(e, t, !0);
-		return n && Y_(r, n), F_ > 0 && !a && N_ && (r.shapeFlag & 6 ? N_[N_.indexOf(e)] = r : N_.push(r)), r.patchFlag = -2, r;
+		if (n && Y_(r, n), F_ > 0 && !a && N_) {
+			let t = r.shapeFlag & 6 ? N_.indexOf(e) : -1;
+			t > -1 ? N_[t] = r : N_.push(r);
+		}
+		return r.patchFlag = -2, r;
 	}
 	if (o = e, Ja(o) && "__vccOpts" in o && (e = e.__vccOpts), t) {
 		t = U_(t);
@@ -36805,7 +36809,7 @@ function W1(e, t, n) {
 		I_(1);
 	}
 }
-var G1 = "3.5.47", K1 = void 0, q1 = typeof window < "u" && window.trustedTypes;
+var G1 = "3.5.48", K1 = void 0, q1 = typeof window < "u" && window.trustedTypes;
 if (q1) try {
 	K1 = /* @__PURE__ */ q1.createPolicy("vue", { createHTML: (e) => e });
 } catch {}
@@ -45076,7 +45080,7 @@ function jE(e, t) {
 }
 // \0virtual:kern-extra-icons
 var ME = new CSSStyleSheet();
-ME.replaceSync("@layer kern-ux-icons {\n	\n		.kern-icon--checklist {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0ibTIyMi0yOTkgMTU4LTE1OHE5LTkgMjEtOC41dDIxLjM5IDkuNXE4LjYxIDkgOC42MSAyMXQtOSAyMUwyNDMtMjM1cS05IDktMjEgOXQtMjEtOUwxMDEtMzM1cS05LTktOS0yMXQ5LTIxcTktOSAyMS04LjV0MjEgOC41bDc5IDc4Wm0wLTMyMCAxNTgtMTU4cTktOSAyMS04LjV0MjEuMzkgOS41cTguNjEgOSA4LjYxIDIxdC05IDIxTDI0My01NTVxLTkgOS0yMSA5dC0yMS05TDEwMS02NTVxLTktOS05LTIxdDktMjFxOS05IDIxLTguNXQyMSA4LjVsNzkgNzhabTMyOCAzMjlxLTEyLjc1IDAtMjEuMzctOC42OC04LjYzLTguNjctOC42My0yMS41IDAtMTIuODIgOC42My0yMS4zMiA4LjYyLTguNSAyMS4zNy04LjVoMzAwcTEyLjc1IDAgMjEuMzggOC42OCA4LjYyIDguNjcgOC42MiAyMS41IDAgMTIuODItOC42MiAyMS4zMi04LjYzIDguNS0yMS4zOCA4LjVINTUwWm0wLTMyMHEtMTIuNzUgMC0yMS4zNy04LjY4LTguNjMtOC42Ny04LjYzLTIxLjUgMC0xMi44MiA4LjYzLTIxLjMyIDguNjItOC41IDIxLjM3LTguNWgzMDBxMTIuNzUgMCAyMS4zOCA4LjY4IDguNjIgOC42NyA4LjYyIDIxLjUgMCAxMi44Mi04LjYyIDIxLjMyLTguNjMgOC41LTIxLjM4IDguNUg1NTBaIi8+PC9zdmc+\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon--add-location-alt {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTEwMyA1Mi0xODV0MTQ3LTEyMHEzNy0xNSA3Ni41LTIwdDc4LjUtMXExNCAyIDIyLjUgMTEuNVQ1NDQtODQzcS0xIDEyLTEwLjUgMTkuNVQ1MTEtODE4cS0zNS01LTY4LS41VDM3OC04MDBxLTc2IDMyLTExNyA5OXQtNDEgMTQ5cTAgNzUgNjUgMTczLjVUNDgwLTE1OXE2Ni02MCAxMTUtMTE0LjVUNjc2LTM3OHEyOC00MyA0NS04NXQxOC05MHEwLTE2IDEwLTIzLjV0MjEtNy41cTExIDAgMjAuNSA4dDkuNSAyM3EtMSA3MS0zMi41IDEzNlQ2OTQtMjk2cS00NSA1OC05MiAxMDV0LTgyIDc2cS04IDgtMTguNSAxMS41VDQ4MC0xMDBxLTExIDAtMjEuNS0zLjVabTcxLTQwN1E1NTAtNTMxIDU1MC01NjB0LTIwLjUtNDkuNVE1MDktNjMwIDQ4MC02MzB0LTQ5LjUgMjAuNVE0MTAtNTg5IDQxMC01NjB0MjAuNSA0OS41UTQ1MS00OTAgNDgwLTQ5MHQ0OS41LTIwLjVaTTQ4MC01NjBabTI1Mi0yMTJ2OThxMCAxMyA4LjUgMjEuNVQ3NjItNjQ0cTEzIDAgMjEuNS04LjVUNzkyLTY3NHYtOThoOThxMTMgMCAyMS41LTguNVQ5MjAtODAycTAtMTMtOC41LTIxLjVUODkwLTgzMmgtOTh2LTk4cTAtMTMtOC41LTIxLjVUNzYyLTk2MHEtMTMgMC0yMS41IDguNVQ3MzItOTMwdjk4aC05OHEtMTMgMC0yMS41IDguNVQ2MDQtODAycTAgMTMgOC41IDIxLjVUNjM0LTc3Mmg5OFoiLz48L3N2Zz4=\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon-fill--location-on {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTE1MCA5Ni41LTIzOVQ0ODAtODgwcTEyNyAwIDIyMy41IDg5VDgwMC01NTJxMCA2Mi0yOCAxMjR0LTcwIDExOXEtNDIgNTctOTEgMTA2LjVUNTIwLTExNXEtOCA4LTE4LjUgMTEuNVQ0ODAtMTAwcS0xMSAwLTIxLjUtMy41Wm03MS00MDdRNTUwLTUzMSA1NTAtNTYwdC0yMC41LTQ5LjVRNTA5LTYzMCA0ODAtNjMwdC00OS41IDIwLjVRNDEwLTU4OSA0MTAtNTYwdDIwLjUgNDkuNVE0NTEtNDkwIDQ4MC00OTB0NDkuNS0yMC41WiIvPjwvc3ZnPg==\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n}");
+ME.replaceSync("@layer kern-ux-icons {\n	\n		.kern-icon--add-location-alt {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTEwMyA1Mi0xODV0MTQ3LTEyMHEzNy0xNSA3Ni41LTIwdDc4LjUtMXExNCAyIDIyLjUgMTEuNVQ1NDQtODQzcS0xIDEyLTEwLjUgMTkuNVQ1MTEtODE4cS0zNS01LTY4LS41VDM3OC04MDBxLTc2IDMyLTExNyA5OXQtNDEgMTQ5cTAgNzUgNjUgMTczLjVUNDgwLTE1OXE2Ni02MCAxMTUtMTE0LjVUNjc2LTM3OHEyOC00MyA0NS04NXQxOC05MHEwLTE2IDEwLTIzLjV0MjEtNy41cTExIDAgMjAuNSA4dDkuNSAyM3EtMSA3MS0zMi41IDEzNlQ2OTQtMjk2cS00NSA1OC05MiAxMDV0LTgyIDc2cS04IDgtMTguNSAxMS41VDQ4MC0xMDBxLTExIDAtMjEuNS0zLjVabTcxLTQwN1E1NTAtNTMxIDU1MC01NjB0LTIwLjUtNDkuNVE1MDktNjMwIDQ4MC02MzB0LTQ5LjUgMjAuNVE0MTAtNTg5IDQxMC01NjB0MjAuNSA0OS41UTQ1MS00OTAgNDgwLTQ5MHQ0OS41LTIwLjVaTTQ4MC01NjBabTI1Mi0yMTJ2OThxMCAxMyA4LjUgMjEuNVQ3NjItNjQ0cTEzIDAgMjEuNS04LjVUNzkyLTY3NHYtOThoOThxMTMgMCAyMS41LTguNVQ5MjAtODAycTAtMTMtOC41LTIxLjVUODkwLTgzMmgtOTh2LTk4cTAtMTMtOC41LTIxLjVUNzYyLTk2MHEtMTMgMC0yMS41IDguNVQ3MzItOTMwdjk4aC05OHEtMTMgMC0yMS41IDguNVQ2MDQtODAycTAgMTMgOC41IDIxLjVUNjM0LTc3Mmg5OFoiLz48L3N2Zz4=\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon--checklist {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0ibTIyMi0yOTkgMTU4LTE1OHE5LTkgMjEtOC41dDIxLjM5IDkuNXE4LjYxIDkgOC42MSAyMXQtOSAyMUwyNDMtMjM1cS05IDktMjEgOXQtMjEtOUwxMDEtMzM1cS05LTktOS0yMXQ5LTIxcTktOSAyMS04LjV0MjEgOC41bDc5IDc4Wm0wLTMyMCAxNTgtMTU4cTktOSAyMS04LjV0MjEuMzkgOS41cTguNjEgOSA4LjYxIDIxdC05IDIxTDI0My01NTVxLTkgOS0yMSA5dC0yMS05TDEwMS02NTVxLTktOS05LTIxdDktMjFxOS05IDIxLTguNXQyMSA4LjVsNzkgNzhabTMyOCAzMjlxLTEyLjc1IDAtMjEuMzctOC42OC04LjYzLTguNjctOC42My0yMS41IDAtMTIuODIgOC42My0yMS4zMiA4LjYyLTguNSAyMS4zNy04LjVoMzAwcTEyLjc1IDAgMjEuMzggOC42OCA4LjYyIDguNjcgOC42MiAyMS41IDAgMTIuODItOC42MiAyMS4zMi04LjYzIDguNS0yMS4zOCA4LjVINTUwWm0wLTMyMHEtMTIuNzUgMC0yMS4zNy04LjY4LTguNjMtOC42Ny04LjYzLTIxLjUgMC0xMi44MiA4LjYzLTIxLjMyIDguNjItOC41IDIxLjM3LTguNWgzMDBxMTIuNzUgMCAyMS4zOCA4LjY4IDguNjIgOC42NyA4LjYyIDIxLjUgMCAxMi44Mi04LjYyIDIxLjMyLTguNjMgOC41LTIxLjM4IDguNUg1NTBaIi8+PC9zdmc+\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon-fill--location-on {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQ1OC41LTEwMy41UTQ0OC0xMDcgNDQwLTExNXEtNDItMzgtOTEtODcuNVQyNTgtMzA5cS00Mi01Ny03MC0xMTl0LTI4LTEyNHEwLTE1MCA5Ni41LTIzOVQ0ODAtODgwcTEyNyAwIDIyMy41IDg5VDgwMC01NTJxMCA2Mi0yOCAxMjR0LTcwIDExOXEtNDIgNTctOTEgMTA2LjVUNTIwLTExNXEtOCA4LTE4LjUgMTEuNVQ0ODAtMTAwcS0xMSAwLTIxLjUtMy41Wm03MS00MDdRNTUwLTUzMSA1NTAtNTYwdC0yMC41LTQ5LjVRNTA5LTYzMCA0ODAtNjMwdC00OS41IDIwLjVRNDEwLTU4OSA0MTAtNTYwdDIwLjUgNDkuNVE0NTEtNDkwIDQ4MC00OTB0NDkuNS0yMC41WiIvPjwvc3ZnPg==\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon--arrow-back {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0ibTI3NC00NTAgMjI3IDIyN3E5IDkgOSAyMXQtOSAyMXEtOSA5LTIxIDl0LTIxLTlMMTgxLTQ1OXEtNS01LTctMTB0LTItMTFxMC02IDItMTF0Ny0xMGwyNzgtMjc4cTktOSAyMS05dDIxIDlxOSA5IDkgMjF0LTkgMjFMMjc0LTUxMGg0OTZxMTMgMCAyMS41IDguNVQ4MDAtNDgwcTAgMTMtOC41IDIxLjVUNzcwLTQ1MEgyNzRaIi8+PC9zdmc+\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon--arrow-forward {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTY4Ni00NTBIMTkwcS0xMyAwLTIxLjUtOC41VDE2MC00ODBxMC0xMyA4LjUtMjEuNVQxOTAtNTEwaDQ5Nkw0NTktNzM3cS05LTktOS0yMXQ5LTIxcTktOSAyMS05dDIxIDlsMjc4IDI3OHE1IDUgNyAxMHQyIDExcTAgNi0yIDExdC03IDEwTDUwMS0xODFxLTkgOS0yMSA5dC0yMS05cS05LTktOS0yMXQ5LTIxbDIyNy0yMjdaIi8+PC9zdmc+\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n\n		.kern-icon--keyboard-double-arrow-right {\n			mask: url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIiIGhlaWdodD0iIiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCI+PHBhdGggZD0iTTQxMS00ODEgMjM0LTY1OHEtOS05LTktMjF0OS0yMXE5LTkgMjEtOXQyMSA5bDE5OCAxOThxNSA1IDcgMTB0MiAxMXEwIDYtMiAxMXQtNyAxMEwyNzYtMjYycS05IDktMjEgOXQtMjEtOXEtOS05LTktMjF0OS0yMWwxNzctMTc3Wm0yNTMgMEw0ODctNjU4cS05LTktOS0yMXQ5LTIxcTktOSAyMS05dDIxIDlsMTk4IDE5OHE1IDUgNyAxMHQyIDExcTAgNi0yIDExdC03IDEwTDUyOS0yNjJxLTkgOS0yMSA5dC0yMS05cS05LTktOS0yMXQ5LTIxbDE3Ny0xNzdaIi8+PC9zdmc+\");\n			background-color: var(--kern-color-layout-text-default-contextual, #131525);\n		}\n	\n}");
 var NE = {
 	name: "@polar/client-meldemichel",
 	version: "2.0.0-alpha.0",
@@ -45137,7 +45141,7 @@ var NE = {
 		"i18next-vue": "^5.4.0",
 		ol: "10.11.0",
 		pinia: "^4.1.0",
-		vue: "^3.5.47"
+		vue: "^3.5.48"
 	},
 	devDependencies: {
 		"@commitlint/cli": "^21.3.0",
@@ -45173,7 +45177,7 @@ var NE = {
 		"vite-plugin-checker": "^1.1.0",
 		"vite-plugin-kern-extra-icons": "^1.0.1",
 		vitest: "^5.1.2",
-		"vue-tsc": "^3.4.1"
+		"vue-tsc": "^3.4.4"
 	}
 };
 // node_modules/@polar/polar/dist/debounce-RI2vW137.js
